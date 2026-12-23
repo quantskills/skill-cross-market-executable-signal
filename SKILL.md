@@ -1,10 +1,45 @@
 ---
-name: cross-market-executable-signal
-description: Test one authorized foreign-to-domestic commodity relationship in QuantStudio using availability timestamps, domestic tradable windows, FX alignment, lag baselines, misalignment placebos, out-of-sample fees and coverage.
-metadata:
-  platform: QuantStudio
-  development_status: conditional-replay-verified-not-trading-certified
-  organization: https://github.com/quantskills
+name: skill-cross-market-executable-signal
+description: Test foreign-to-domestic commodity spillover signals with strict availability-timestamp alignment, FX conversion, lag baselines, misalignment placebos, and OOS evaluation. Use when verifying whether overseas market moves yield executable domestic signals.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-cross-market-executable-signal
+  repository_url: https://github.com/quantskills/skill-cross-market-executable-signal
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / Duzey
+  catalog:
+    category: "03"
+    subcategory: 03.macro-cross-asset
+  workflow:
+    primary_stage: evaluation
+    workflow_stages:
+    - data-quality
+    - feature-engineering
+    - backtesting
+    - evaluation
+  tags:
+  - cross-market
+  - timestamp-alignment
+  - commodities
+  - fx
+  - oos-validation
+  requires: []
+  summary_zh: 在严格发布时间对齐与汇率换算下，检验外盘到国内商品传导能否形成可执行样本外信号。
+  summary_en: Tests foreign-to-domestic commodity spillover signals with strict availability-timestamp alignment, FX conversion, and OOS placebos.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # 跨市场时间对齐与可执行信号
@@ -31,3 +66,14 @@ python scripts/analyze.py --domestic domestic.csv --events events.csv --fx fx.cs
 ```
 
 Granger 或相关性统计可作为补充诊断，不能代替样本外扣费交易检验。2026-11-04 已完成 PandaData 真实数据条件性回放及 QuantStudio 独立复算，106 个输出文件与本地一致；冻结方案未发现稳健的扣费增量优势。完整平台测试仍有临时目录权限限制，详细证据与限制见[本轮验证](references/validation-20261104.md)。程序输出不自证执行，`executable` 始终为 false；`time_causal_candidate` 仅描述依声明通过时点检查的候选，不等于已核验可交易。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Authorized foreign market events, FX series, and domestic tradable session bars provided by the caller (synthetic test fixtures included in `examples/synthetic/`).
+- **核心假设**：Availability timestamps accurately reflect when overseas prices and FX rates become observable prior to domestic order placement.
+- **关键参数**：Lag cutoffs, FX matching tolerances, domestic session calendars, transaction cost rates, and OOS split boundaries.
+- **适用限制**：Historical research tool only; does not connect to live broker feeds, estimate real-time order-book queue priority, or trade overnight gaps.
+- **风险边界**：Cross-market relationships break down during holiday closures, limit-locked sessions, or FX regime shifts; positive backtests do not ensure live fillability.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Duzey** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。

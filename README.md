@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # 跨市场时间对齐研究
 
 纽约原油昨晚涨了，研究上海原油时，能不能把这条信息用在今天的决策里？得先知道那份数据什么时候发布、什么时候能拿到。事后下载的历史表能看到完整价格，但如果当时还没公布，就不能把它算进那次决策。
@@ -64,3 +66,14 @@ python start.py --check-input --input-dir "我的输入"
 日常从 [`start.py`](start.py) 进。手头已有平台导出数据时，先看[怎么转换](references/platform-inputs.md)。需要核对时间和费用的精确口径时，翻[数据协议](references/data-contract.md)。
 
 [详细入门](references/getting-started.md) · [实际研究记录](references/validation-20261104.md) · [来源核对](references/evidence-status-20261105.md) · [软件复验记录](references/validation-20261105.md)
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Authorized foreign market events, FX series, and domestic tradable session bars provided by the caller (synthetic test fixtures included in `examples/synthetic/`).
+- **核心假设**：Availability timestamps accurately reflect when overseas prices and FX rates become observable prior to domestic order placement.
+- **关键参数**：Lag cutoffs, FX matching tolerances, domestic session calendars, transaction cost rates, and OOS split boundaries.
+- **适用限制**：Historical research tool only; does not connect to live broker feeds, estimate real-time order-book queue priority, or trade overnight gaps.
+- **风险边界**：Cross-market relationships break down during holiday closures, limit-locked sessions, or FX regime shifts; positive backtests do not ensure live fillability.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Duzey** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
